@@ -1,21 +1,21 @@
 package re.edu.hackathon.dto.response;
 
 import lombok.*;
+import re.edu.hackathon.entity.BookStatus;
 
 @Getter
 @Setter
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class MedicationResponseDto {
-
+public class BookResponseDto {
     private Long id;
 
-    private String name;
+    private String title;
 
-    private String manufacturer;
+    private String author;
 
-    private Double price;
+    private double price;
 
-    private MedicationStatus status;
+    private BookStatus status;
 }

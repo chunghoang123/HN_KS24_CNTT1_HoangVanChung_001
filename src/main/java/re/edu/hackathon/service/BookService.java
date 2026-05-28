@@ -2,29 +2,27 @@ package re.edu.hackathon.service;
 
 import org.springframework.data.domain.Page;
 import re.edu.hackathon.dto.request.*;
-import re.edu.hackathon.dto.response.MedicationResponseDto;
+import re.edu.hackathon.dto.response.BookResponseDto;
 
-public interface MedicationService {
+public interface BookService {
 
-    MedicationResponseDto create(
+    BookResponseDto create(
             BookRequestDto dto
     );
 
-    Page<MedicationResponseDto> getAll(
+    Page<BookResponseDto> getAll(
             String keyword,
             int page,
             int size
     );
 
-    MedicationResponseDto update(
+    BookResponseDto update(
             Long id,
             BookRequestDto dto
     );
 
-    MedicationResponseDto patch(
-            Long id,
-            MedicationPatchDto dto
-    );
+
+    BookResponseDto patch(Long id, BookRequestDto dto);
 
     void delete(Long id);
 }

@@ -2,21 +2,17 @@ package re.edu.hackathon.dto.request;
 
 import jakarta.validation.constraints.*;
 import lombok.*;
+import re.edu.hackathon.entity.BookStatus;
 
 @Getter
 @Setter
-public class MedicationRequestDto {
+public class BookRequestDto {
+    @NotBlank(message = "Thể loại không được để trống")
+    private String title;
+    @NotBlank(message = "Tác giả không được để trống")
+    private String author;
+    @Min(value = 0, message = "Giá phải lớn hơn hoặc bằng 0")
+    private double price;
 
-    @NotBlank(message = "Tên thuốc không được để trống")
-    private String name;
-
-    @NotBlank(message = "Nhà sản xuất không được để trống")
-    private String manufacturer;
-
-    @NotNull(message = "Giá không được để trống")
-    @Positive(message = "Giá phải lớn hơn 0")
-    private Double price;
-
-    @NotNull(message = "Trạng thái không được để trống")
-    private MedicationStatus status;
+    private BookStatus status;
 }

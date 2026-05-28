@@ -10,11 +10,11 @@ import re.edu.hackathon.dto.response.BookResponseDto;
 import re.edu.hackathon.service.BookService;
 
 @RestController
-@RequestMapping("/api/v1/medications")
+@RequestMapping("/api/v1/books")
 @RequiredArgsConstructor
-public class MedicationController {
+public class BookController {
 
-    private final BookService medicationService;
+    private final BookService bookService;
 
     @PostMapping
     public ApiResponse<?> create(
@@ -24,7 +24,7 @@ public class MedicationController {
         return ApiResponse.builder()
                 .status(201)
                 .message("Thêm thành công")
-                .data(medicationService.create(dto))
+                .data(bookService.create(dto))
                 .build();
     }
 
@@ -39,7 +39,7 @@ public class MedicationController {
                 .status(200)
                 .message("Lấy danh sách thành công")
                 .data(
-                        medicationService.getAll(
+                        bookService.getAll(
                                 keyword,
                                 page,
                                 size
@@ -58,7 +58,7 @@ public class MedicationController {
                 .status(200)
                 .message("Cập nhật thành công")
                 .data(
-                        medicationService.update(id, dto)
+                        bookService.update(id, dto)
                 )
                 .build();
     }
@@ -66,14 +66,14 @@ public class MedicationController {
     @PatchMapping("/{id}")
     public ApiResponse<?> patch(
             @PathVariable Long id,
-            @RequestBody MedicationPatchDto dto
+            @RequestBody BookPatchDto dto
     ) {
 
         return ApiResponse.builder()
                 .status(200)
                 .message("Patch thành công")
                 .data(
-                        medicationService.patch(id, dto)
+                        bookService.patch(id, dto)
                 )
                 .build();
     }
@@ -83,7 +83,7 @@ public class MedicationController {
             @PathVariable Long id
     ) {
 
-        medicationService.delete(id);
+        bookService.delete(id);
 
         return ApiResponse.builder()
                 .status(200)

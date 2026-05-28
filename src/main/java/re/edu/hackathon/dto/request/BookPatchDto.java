@@ -8,11 +8,13 @@ import re.edu.hackathon.entity.BookStatus;
 @Setter
 public class BookPatchDto {
 
-    private String name;
+    private String title;
 
-    private String manufacturer;
+    private String author;
 
-    private Double price;
+    private double price;
 
     private BookStatus status;
+
+
 }

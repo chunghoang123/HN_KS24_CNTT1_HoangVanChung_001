@@ -4,37 +4,38 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import re.edu.hackathon.dto.request.*;
-import re.edu.hackathon.dto.response.MedicationResponseDto;
+import re.edu.hackathon.dto.response.BookResponseDto;
+import re.edu.hackathon.entity.Book;
 import re.edu.hackathon.exception.CustomException;
-import re.edu.hackathon.repository.MedicationRepository;
+import re.edu.hackathon.repository.BookRepository;
 
 @Service
 @RequiredArgsConstructor
-public class MedicationServiceImpl
-        implements MedicationService {
+public class BookServiceImpl
+        implements BookService {
 
-    private final MedicationRepository medicationRepository;
+    private final BookRepository bookRepository;
 
     @Override
-    public MedicationResponseDto create(
+    public BookResponseDto create(
             BookRequestDto dto
     ) {
 
-        Medication medication = Medication.builder()
-                .name(dto.getName())
-                .manufacturer(dto.getManufacturer())
+        Book book = Book.builder()
+                .title(dto.getTitle())
+                .author(dto.getAuthor())
                 .price(dto.getPrice())
                 .status(dto.getStatus())
-                .isDeleted(false)
+                .is_deleted(false)
                 .build();
 
-        medicationRepository.save(medication);
+        bookRepository.save(book);
 
-        return mapToDto(medication);
+        return mapToDto(book);
     }
 
     @Override
-    public Page<MedicationResponseDto> getAll(
+    public Page<BookResponseDto> getAll(
             String keyword,
             int page,
             int size
@@ -43,91 +44,85 @@ public class MedicationServiceImpl
         Pageable pageable =
                 PageRequest.of(page, size);
 
-        return medicationRepository
+        return bookRepository
                 .search(keyword, pageable)
                 .map(this::mapToDto);
     }
 
     @Override
-    public MedicationResponseDto update(
+    public BookResponseDto update(
             Long id,
             BookRequestDto dto
     ) {
 
-        Medication medication =
-                medicationRepository.findById(id)
+        Book book =
+                bookRepository.findById(id)
                         .orElseThrow(() ->
                                 new CustomException(
-                                        "Medication không tồn tại"
+                                        "Book không tồn tại"
                                 ));
 
-        medication.setName(dto.getName());
-        medication.setManufacturer(dto.getManufacturer());
-        medication.setPrice(dto.getPrice());
-        medication.setStatus(dto.getStatus());
+        book.setPrice(dto.getPrice());
+        book.setStatus(dto.getStatus());
 
-        medicationRepository.save(medication);
+        bookRepository.save(book);
 
-        return mapToDto(medication);
+        return mapToDto(book);
     }
 
     @Override
-    public MedicationResponseDto patch(
+    public BookResponseDto patch(
             Long id,
-            MedicationPatchDto dto
+            BookRequestDto dto
     ) {
 
-        Medication medication =
-                medicationRepository.findById(id)
+        Book book =
+                bookRepository.findById(id)
                         .orElseThrow(() ->
                                 new CustomException(
-                                        "Medication không tồn tại"
+                                        "Book không tồn tại"
                                 ));
 
-        if (dto.getName() != null) {
-            medication.setName(dto.getName());
+        if (dto.getTitle() != null) {
+            book.setTitle(dto.getTitle());
         }
 
-        if (dto.getManufacturer() != null) {
-            medication.setManufacturer(dto.getManufacturer());
+        if (dto.getAuthor() != null) {
+            book.setAuthor(dto.getAuthor());
         }
 
-        if (dto.getPrice() != null) {
-            medication.setPrice(dto.getPrice());
-        }
 
         if (dto.getStatus() != null) {
-            medication.setStatus(dto.getStatus());
+            book.setStatus(dto.getStatus());
         }
 
-        medicationRepository.save(medication);
+        bookRepository.save(book);
 
-        return mapToDto(medication);
+        return mapToDto(book);
     }
 
     @Override
     public void delete(Long id) {
 
-        Medication medication =
-                medicationRepository.findById(id)
+        Book book =
+                bookRepository.findById(id)
                         .orElseThrow(() ->
                                 new CustomException(
-                                        "Medication không tồn tại"
+                                        "Book không tồn tại"
                                 ));
 
-        medication.setIsDeleted(true);
 
-        medicationRepository.save(medication);
+        bookRepository.save(book);
     }
 
-    private MedicationResponseDto mapToDto(
-            Medication medication
+    private BookResponseDto mapToDto(
+            Book medication
     ) {
 
-        return MedicationResponseDto.builder()
+        return BookResponseDto.builder()
                 .id(medication.getId())
-                .name(medication.getName())
-                .manufacturer(medication.getManufacturer())
+                .title(medication.getTitle())
+                .author(medication.getAuthor())
                 .price(medication.getPrice())
                 .status(medication.getStatus())
                 .build();
